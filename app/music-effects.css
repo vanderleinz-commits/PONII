@@ -1,0 +1,34 @@
+/* Keep the face, name, hit areas, and notch dimensions unchanged. */
+.music-visuals { position: absolute; inset: 0; pointer-events: none; z-index: 1; color: var(--notch-ink, #30251e); opacity: 0; transition: opacity .5s ease; }
+.music-playing:not(.rolled):not(.expanded) .music-visuals { opacity: 1; }
+.music-equalizer { position: absolute; top: 29px; height: 25px; display: flex; gap: 3px; align-items: flex-end; opacity: .42; }
+.music-equalizer.left { left: 33px; }
+.music-equalizer.right { right: 33px; transform: scaleX(-1); }
+.music-equalizer i { display: block; width: 2px; height: 23px; border-radius: 3px; background: currentColor; transform-origin: bottom; transform: scaleY(.2); animation: music-meter 1.25s ease-in-out infinite; animation-play-state: paused; }
+.music-equalizer i:nth-child(2) { height: 17px; animation-delay: -.38s; animation-duration: 1.45s; }
+.music-equalizer i:nth-child(3) { height: 25px; animation-delay: -.72s; animation-duration: 1.1s; }
+.music-equalizer i:nth-child(4) { height: 20px; animation-delay: -.16s; animation-duration: 1.65s; }
+.music-equalizer i:nth-child(5) { height: 13px; animation-delay: -.58s; animation-duration: 1.35s; }
+.music-equalizer.right i { animation-delay: -.86s; }
+.music-equalizer.right i:nth-child(2n) { animation-delay: -.21s; }
+.music-wave { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; opacity: .2; animation: music-wave-drift 3.8s ease-in-out infinite; animation-play-state: paused; }
+.music-wave .echo { opacity: .4; stroke-width: .8; }
+.music-note { position: absolute; top: 7px; left: 56px; width: 10px; height: 13px; color: inherit; opacity: .3; animation: music-note-float 4s ease-in-out infinite; animation-play-state: paused; }
+.music-note.right { left: auto; right: 55px; top: 10px; animation-delay: -1.7s; animation-duration: 4.6s; }
+.music-note svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.music-track-ring { position: absolute; width: 44px; height: 20px; left: calc(50% - 22px); top: 38px; border: 1px solid currentColor; border-radius: 50%; opacity: 0; }
+.music-playing:not(.rolled):not(.expanded) .music-visuals :is(i, .music-wave, .music-note) { animation-play-state: running; }
+@keyframes music-meter { 0%, 100% { transform: scaleY(.24); } 28% { transform: scaleY(.84); } 54% { transform: scaleY(.4); } 78% { transform: scaleY(1); } }
+@keyframes music-wave-drift { 0%, 100% { transform: translateY(1px); opacity: .13; } 50% { transform: translateY(-2px); opacity: .25; } }
+@keyframes music-note-float { 0%, 100% { transform: translateY(2px) rotate(-10deg); opacity: .14; } 50% { transform: translateY(-3px) rotate(7deg); opacity: .35; } }
+@keyframes music-face-sway { 0%, 100% { transform: translateY(0) rotate(-.8deg); } 50% { transform: translateY(1px) rotate(.8deg); } }
+@keyframes music-track-ring { from { transform: scale(.6); opacity: .27; } to { transform: scale(2.8, 1.8); opacity: 0; } }
+/* Minimal motion keeps a quiet, static playback mark. */
+body[data-motion=minimal] .music-note, body[data-motion=minimal] .music-wave, body[data-motion=minimal] .music-track-ring { display: none; }
+body[data-motion=minimal] .music-equalizer { opacity: .22; }
+body[data-motion=minimal] .music-equalizer i { height: 3px; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .music-note, .music-wave, .music-track-ring { display: none; }
+  .music-equalizer { opacity: .22; }
+  .music-equalizer i { height: 3px; transform: none; }
+}

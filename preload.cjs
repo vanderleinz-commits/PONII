@@ -1,0 +1,27 @@
+const { contextBridge, ipcRenderer, webFrame, webUtils } = require('electron');
+contextBridge.exposeInMainWorld('desktop', {
+  filePath:file=>webUtils.getPathForFile(file),
+  fileTrayList:()=>ipcRenderer.invoke('file-tray-list'),fileTrayAdd:paths=>ipcRenderer.invoke('file-tray-add',paths),fileTrayPick:stage=>ipcRenderer.invoke('file-tray-pick',stage),
+  fileTrayRemove:id=>ipcRenderer.invoke('file-tray-remove',id),fileTrayOpen:id=>ipcRenderer.invoke('file-tray-open',id),fileTrayReveal:id=>ipcRenderer.invoke('file-tray-reveal',id),fileTrayDrag:id=>ipcRenderer.send('file-tray-drag',id),
+  fastApps: () => ipcRenderer.invoke('fast-apps'), addFastApp: () => ipcRenderer.invoke('fast-add'),
+  fastCatalog: () => ipcRenderer.invoke('fast-catalog'), selectFastApp: id => ipcRenderer.invoke('fast-select',id),
+  removeFastApp: id => ipcRenderer.invoke('fast-remove',id), launchFastApp: id => ipcRenderer.invoke('fast-launch',id),
+  authorizeMirror:()=>ipcRenderer.invoke('mirror-authorize'),revokeMirror:()=>ipcRenderer.invoke('mirror-revoke'),
+  saveCameraPhoto:png=>ipcRenderer.invoke('camera-save-photo',png),
+  batteryStatus:()=>ipcRenderer.invoke('battery-status'),
+  load: () => ipcRenderer.invoke('load'), save: data => ipcRenderer.invoke('save', data),
+  area: areas => ipcRenderer.send('hit-areas', areas), wake: () => ipcRenderer.send('wake'),
+  notchReady:id=>ipcRenderer.send('notch-ready',id),
+  openNotification:id=>ipcRenderer.invoke('notification-open',id),
+  notificationPermission:()=>ipcRenderer.invoke('notification-permission'),notificationSettings:()=>ipcRenderer.invoke('notification-settings'),
+  uiActivity: value=>ipcRenderer.invoke('ui-activity',value),
+  releaseIdleResources:()=>{webFrame.clearCache();return true;},
+  desktopSettings: () => ipcRenderer.invoke('desktop-settings'),
+  updateDesktop: patch => ipcRenderer.invoke('update-desktop', patch),
+  musicLyrics: () => ipcRenderer.invoke('music-lyrics'),
+  musicState: () => ipcRenderer.invoke('music-state'), musicCommand: action => ipcRenderer.invoke('music-command', action),
+  refreshMusic: () => ipcRenderer.invoke('music-refresh'), openSpotify: () => ipcRenderer.invoke('music-open'),
+  deviceStatus: () => ipcRenderer.invoke('device-status'),
+  hide: () => ipcRenderer.send('hide'), quit: () => ipcRenderer.send('quit'),
+  on: (channel, callback) => { if (['open-panel','reveal-notch','app-notification','app-notification-status', 'collapse', 'resume', 'shortcuts', 'desktop-changed', 'request-quit', 'music-changed', 'device-connected', 'device-status','visibility-changed','cursor-position'].includes(channel)) ipcRenderer.on(channel, (_event, value) => callback(value)); }
+});

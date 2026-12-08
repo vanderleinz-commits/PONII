@@ -1,0 +1,14 @@
+.app-notification-settings{margin:18px 0;padding:16px;border:1px solid #ffffff0d;border-radius:14px;background:#ffffff04}
+.app-notification-settings h4{margin:0 0 14px;color:#d6ede3;font-size:13px}
+.app-notification-settings>label{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0;color:#bac7ca;font-size:12px}
+.app-notification-settings input[type=checkbox]{accent-color:#a9e9d0}
+.app-notification-settings p{font-size:11px;line-height:1.6;color:#8e9da6}
+.notification-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.notification-actions button{font-size:11px}
+#island.app-notice:not(.expanded) .notch-stage{height:134px}
+#island.app-notice .device-notice{pointer-events:auto;bottom:9px;padding-top:7px;align-items:center}
+#island.app-notice .app-notice-text{display:flex;flex-direction:column;gap:2px;white-space:normal;min-width:0;max-width:100%;line-height:1.35}
+#island.app-notice .app-notice-text small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:8px;font-weight:500;opacity:.7}
+#island.app-notice .app-notice-text b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px}
+#island.app-notice .app-notice-text .app-notice-body{display:block;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:9px;opacity:.8}
+#island.app-notice .panel-device-notice .app-notice-text{flex:1;text-align:left}
+#island.app-notice .device-notice>svg{width:19px;height:19px}

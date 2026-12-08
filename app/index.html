@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Ponii · A little company, right here.</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="notch.css">
+  <link rel="stylesheet" href="roll.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="music.css">
+  <link rel="stylesheet" href="compact.css">
+  <link rel="stylesheet" href="music-effects.css">
+  <link rel="stylesheet" href="v1.css">
+  <link rel="stylesheet" href="v11.css"><link rel="stylesheet" href="v12.css"><link rel="stylesheet" href="v13.css"><link rel="stylesheet" href="life.css"><link rel="stylesheet" href="efficient.css"><link rel="stylesheet" href="v17.css">
+  <link rel="stylesheet" href="companions.css">
+<link rel="stylesheet" href="v110.css"><link rel="stylesheet" href="space-ui.css"><link rel="stylesheet" href="lyrics-motion.css"><link rel="stylesheet" href="window-controls.css"><link rel="stylesheet" href="app-notifications.css"><link rel="stylesheet" href="ponii-update.css"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="playful.css"><link rel="stylesheet" href="reluctant-groove.css"><link rel="stylesheet" href="companion-motion.css"><link rel="stylesheet" href="file-tray.css"></head>
+<body>
+  <main id="island" class="island" aria-label="Ponii">
+    <div id="notch-stage" class="notch-stage">
+      <button id="capsule" class="capsule" aria-label="Open Ponii" aria-expanded="false">
+        <span id="capsule-face" class="face-wrap"></span><span id="welcome-caption" class="welcome-caption" role="status"></span>
+        <span id="notch-timer" class="notch-timer" hidden><i></i><span id="notch-timer-time"></span></span>
+      </button>
+      <div id="device-notice" class="device-notice" role="status" hidden></div>
+      <span id="music-visuals" class="music-visuals" aria-hidden="true">
+        <span class="music-equalizer left"><i></i><i></i><i></i><i></i><i></i></span><span class="music-equalizer right"><i></i><i></i><i></i><i></i><i></i></span>
+        <svg class="music-wave" viewBox="0 0 332 84"><path d="M10 70q27-13 54 0t54 0M214 70q27-13 54 0t54 0"/><path class="echo" d="M10 75q27-10 54 0t54 0M214 75q27-10 54 0t54 0"/></svg>
+        <span class="music-note"><svg viewBox="0 0 16 20"><path d="M6 15V5l8-2v10M6 8l8-2"/><ellipse cx="3.5" cy="15" rx="2.5" ry="2"/><ellipse cx="11.5" cy="13" rx="2.5" ry="2"/></svg></span><span class="music-note right"><svg viewBox="0 0 16 20"><path d="M6 15V3l7 3"/><ellipse cx="3.5" cy="15" rx="2.5" ry="2"/></svg></span>
+        <span class="music-track-ring"></span><span class="sound-garden"><span class="sound-ribbon"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sound-orbit"></span><span class="sound-orbit right"></span></span>
+      </span>
+      <button id="mouth-button" class="mouth-button" aria-label="Roll up Ponii" title="Click the mouth to roll up"></button>
+      <button id="unroll-button" class="unroll-button" aria-label="Unroll Ponii" title="Wake Ponii" hidden>
+        <span class="roll-peek" aria-hidden="true"><i></i><i></i></span><span class="roll-grip" aria-hidden="true"></span><span class="roll-clock" id="roll-clock"></span><span id="roll-network" class="roll-network" role="img"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 6a9 9 0 0 1 12 0M4 8.5a6 6 0 0 1 8 0m-6 2.3a3 3 0 0 1 4 0"/><circle cx="8" cy="13" r=".7" fill="currentColor" stroke="none"/><path class="network-slash" d="M2 2l12 12"/></svg></span><span class="roll-battery" id="roll-battery" role="img" aria-label="Checking battery"><span class="battery-shell"><i></i><svg class="battery-bolt" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M7 0 1 8h4l-1 6 7-9H7z"/></svg></span><span class="battery-level">—</span></span><span class="roll-track" id="roll-track" hidden><span class="roll-record" aria-hidden="true"><img class="roll-record-art" alt="" hidden></span><span class="roll-track-label"></span></span><span class="roll-alert" aria-hidden="true"></span>
+      </button>
+      <div id="fold-notice" class="fold-notice" role="status" hidden></div>
+    </div>
+    <section id="panel" class="panel" hidden aria-label="Your workspace">
+      <header class="header">
+        <div class="wordmark"><span class="brand-mark">v</span><span><span id="display-name">Ponii</span><img id="ponii-wordmark" src="wordmark.svg" alt="Ponii" hidden><span class="version"> / 2.8.47</span></span></div>
+        <button id="panel-companion" class="panel-companion" aria-label="Choose your companion" title="Choose a character"><span id="panel-companion-face" class="panel-companion-face"></span><span class="panel-companion-status" aria-hidden="true"></span></button>
+        <button id="panel-character-picker" class="text-button panel-character-picker" title="Choose a character">Character</button>
+        <div class="header-actions"><div class="panel-layout-switch" role="group" aria-label="Panel layout"><button data-panel-layout="compact" aria-pressed="false">Compact</button><button data-panel-layout="full" aria-pressed="true">Full</button></div><button class="icon-button" id="search-toggle" aria-label="Quick find" title="Quick find · Ctrl+K"></button><button class="icon-button" id="settings-toggle" aria-label="Settings" title="Settings"></button><button class="icon-button" id="collapse-button" aria-label="Close panel" title="Close panel"></button></div>
+      </header>
+      <section id="quick-find" class="quick-find" aria-label="Quick find" hidden><input id="quick-find-input" type="search" placeholder="Find a tool, note, or task…" aria-label="Find a tool, note, or task" autocomplete="off"><div id="quick-find-results" class="quick-find-results"></div></section>
+      <div class="workspace-context"><div class="workspace-heading" id="workspace-heading"></div><div class="workspace-meta"><button id="panel-focus-chip" class="panel-focus-chip" data-quick-tab="focus" hidden></button><time id="workspace-date"></time></div></div>
+      <section class="hero" aria-hidden="true">
+        <div><div id="date-label" class="eyebrow"></div><h1 id="greeting">One little thing.</h1><p id="hero-summary">A little space for your day.</p><div class="day-pills"><button data-quick-tab="tasks" id="summary-tasks"></button><button data-quick-tab="focus" id="summary-focus"></button></div></div>
+        <button id="hero-face" class="hero-face" aria-label="Change character" title="Choose a companion"></button>
+      </section>
+      <nav class="tabs" aria-label="Your tools"><button data-tab="calendar" class="tab"></button><button data-tab="music" class="tab"></button><button data-tab="tasks" class="tab"></button><button data-tab="notes" class="tab"></button></nav>
+      <div id="compact-content" class="compact-content" hidden></div>
+      <div id="content" class="content"></div>
+      <div id="panel-device-notice" class="panel-device-notice" role="status" hidden></div>
+      <footer><span><i class="status-dot"></i><span id="save-status">Saved on this device</span></span><button id="shortcut-tip" title="Ctrl+Alt+P: show · Ctrl+Alt+Backspace: hide">Ctrl + Alt + P <span>↗</span></button></footer>
+    </section>
+    <aside id="reminder" class="reminder" hidden aria-live="polite"></aside>
+  </main>
+  <script src="themes.js"></script><script src="core.js"></script><script src="brand.js"></script><script src="life.js"></script><script src="reluctant-groove.js"></script><script src="companion-motion.js"></script><script src="music-effects.js"></script><script src="music.js"></script><script src="front-camera.js"></script><script src="mirror.js"></script><script src="basket-physics.js"></script><script src="file-tray.js"></script><script src="extras.js"></script><script src="compact.js"></script><script src="morph.js"></script><script src="quick-find.js"></script><script src="renderer.js"></script>
+</body>
+</html>
+

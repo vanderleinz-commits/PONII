@@ -1,0 +1,20 @@
+const test=require('node:test'),assert=require('node:assert/strict'),C=require('../app/core.js'),{decodePhoto}=require('../camera-photo.cjs');
+test('wellness preferences persist and reminders require the enabled module', () => {
+  const now = new Date(2026, 9, 20, 12).getTime();
+  const state = C.defaults(now);
+  state.settings.waterEnabled = true;
+  state.settings.mealsEnabled = true;
+  state.settings.meals = ['12:00'];
+  state.reminders.waterNext = now;
+  const restored = C.hydrate(state, now);
+  assert.equal(restored.settings.waterEnabled, true);
+  assert.equal(restored.settings.mealsEnabled, true);
+  assert.deepEqual(C.tick(restored, now).events, []);
+  restored.settings.enabledModules.push('wellness');
+  assert.deepEqual(C.tick(restored, now).events.map(event => event.kind), ['water', 'meal']);
+  assert.deepEqual(C.tick(restored, now + 1000).events, []);
+});
+test('custom durations survive transitions and preserve a running deadline',()=>{const s=C.defaults(),now=Date.now();C.updateDurations(s,40,12);assert.equal(s.timer.remaining,2400);s.timer.running=true;s.timer.endAt=now+1000;C.updateDurations(s,45,15);assert.equal(s.timer.endAt,now+1000);C.tick(s,now+2000);assert.equal(s.timer.mode,'break');assert.equal(s.timer.remaining,900);s.timer.running=true;s.timer.endAt=now+3000;C.tick(s,now+4000);assert.equal(s.timer.mode,'focus');assert.equal(s.timer.remaining,2700);});
+test('editing other mode preserves paused progress; invalid durations are atomic',()=>{const s=C.defaults();s.timer.remaining=600;C.updateDurations(s,25,10);assert.equal(s.timer.remaining,600);for(const values of [[0,5],[181,5],[25,0],[25,61],[NaN,5],[1.5,5]])assert.throws(()=>C.updateDurations(s,...values));assert.equal(s.settings.focusMinutes,25);assert.equal(s.settings.breakMinutes,10);});
+test('display names are local, bounded and preserve product identity data',()=>{const s=C.defaults();s.settings.displayName='  Pongo\n  ';s.notes=[{id:'n',text:'Tetap ada',updatedAt:Date.now()}];const restored=C.hydrate(s);assert.equal(restored.settings.displayName,'Pongo');assert.equal(restored.notes[0].text,'Tetap ada');assert.equal(C.cleanName('x'.repeat(100)).length,24);assert.equal(C.cleanName(null),'');});
+test('photo IPC accepts bounded PNG only',()=>{for(const value of [null,'data:text/html;base64,SGk=','data:image/png;base64,SGk=','data:image/png;base64,'+'A'.repeat(6000000)])assert.throws(()=>decodePhoto(value));const bytes=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10]).copy(bytes);bytes.write('IHDR',12);bytes.writeUInt32BE(640,16);bytes.writeUInt32BE(480,20);assert.equal(decodePhoto('data:image/png;base64,'+bytes.toString('base64')).length,33);bytes.writeUInt32BE(99999,16);assert.throws(()=>decodePhoto('data:image/png;base64,'+bytes.toString('base64')));});

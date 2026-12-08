@@ -1,0 +1,67 @@
+/* One clock for the curtain, the face, and its fold. No competing root height. */
+#island{transition:width .42s cubic-bezier(.22,1,.36,1),filter .3s}
+#island .notch-stage{transition:height .42s cubic-bezier(.22,1,.36,1),background .25s}
+#island .notch-stage .capsule{transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .28s,background .25s}
+#island.rolled .notch-stage .capsule{transform:translateY(-58px) rotateX(66deg) scaleY(.8);opacity:0}
+#island .notch-stage::after{transition:height .42s cubic-bezier(.22,1,.36,1),opacity .3s}
+#island .unroll-button{animation:fold-content .25s ease-out}
+@keyframes fold-content{from{opacity:0}to{opacity:1}}
+#island .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* A little sound garden. Playback-driven decoration, not audio capture. */
+#island .music-wave,#island .music-note,#island .music-equalizer{display:none}
+.sound-garden{position:absolute;inset:0;pointer-events:none;color:var(--notch-ink)}
+.sound-ribbon{position:absolute;bottom:3px;left:18px;right:18px;height:12px;display:flex;gap:3px;align-items:center;justify-content:center;opacity:.35}
+.sound-ribbon i{flex:1;height:8px;max-width:9px;border-radius:50%;background:currentColor;transform:scaleY(.2);animation:sound-ribbon 1.6s ease-in-out infinite;animation-play-state:paused}
+.sound-ribbon i:nth-child(3n){animation-delay:-.5s;animation-duration:1.3s}.sound-ribbon i:nth-child(3n+1){animation-delay:-.9s;animation-duration:1.9s}.sound-ribbon i:nth-child(4n){height:12px}
+.sound-orbit{position:absolute;width:15px;height:15px;border:1px solid currentColor;opacity:0;border-radius:50%;top:31px;left:38px;animation:sound-bubble 3.6s ease-out infinite;animation-play-state:paused}
+.sound-orbit.right{left:auto;right:38px;animation-delay:-1.8s;width:10px;height:10px;top:36px}
+#island.music-playing:not(.rolled):not(.expanded) .music-visuals{opacity:1}
+#island.music-playing:not(.rolled):not(.expanded) .sound-garden *{animation-play-state:running}
+.music-meta .eyebrow::before{content:'';display:inline-block;width:5px;height:5px;background:var(--panel-accent);border-radius:50%;margin-right:7px}
+.music-playing .music-primary,.music-playing .compact-music-controls button:nth-child(2){box-shadow:0 0 0 5px color-mix(in srgb,var(--panel-accent) 6%,transparent)}
+@keyframes sound-ribbon{0%,100%{transform:scaleY(.25)}35%{transform:scaleY(1)}70%{transform:scaleY(.45)}}
+@keyframes sound-bubble{0%{opacity:0;translate:0 7px;scale:.4}25%{opacity:.22}80%,100%{opacity:0;translate:3px -18px;scale:1.2}}
+/* Click the message to open its sender; closing stays a separate target. */
+.app-notice-open{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;max-width:100%;padding:0;text-align:left;color:inherit;background:transparent;border-radius:8px}
+button.app-notice-open{cursor:pointer}button.app-notice-open:hover{background:#8080800b}
+.notice-open-label{font-size:9px;opacity:.65;white-space:nowrap;flex-shrink:0}
+#island.app-notice .device-notice{padding-bottom:7px}
+#island.app-notice .panel-device-notice{position:relative;overflow:hidden}
+/* The essentials are visible. Extra choices stay behind small disclosures. */
+.settings-stack{display:flex;flex-direction:column;gap:12px}
+.settings-card{padding:15px 16px;border:1px solid #ffffff09;border-radius:14px;background:#ffffff03}
+.settings-card h3{font-size:11px;color:#dce0e7;margin:0 0 14px;font-weight:650;letter-spacing:.1px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:12px 0;color:#b7bec8;font-size:11px;min-height:22px}
+.setting-row:first-child{margin-top:0}.setting-row:last-child{margin-bottom:0}
+.setting-row input[type=checkbox]{accent-color:var(--panel-accent);width:15px;height:15px;cursor:pointer}
+.setting-row select{font-size:10px;padding:6px 9px;background:#10141a;max-width:50%}
+.settings-disclosure>summary{font-size:11px;color:#b7bec8;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.settings-disclosure>summary::after{content:'+';color:var(--panel-accent);font-size:16px;font-weight:400}.settings-disclosure[open]>summary::after{content:'−'}
+.settings-disclosure[open]>summary{margin-bottom:16px}.settings-disclosure .character-grid{margin:0}
+.settings-card .app-notification-settings{margin:12px 0 0;padding:12px 0 0;border:0;border-top:1px solid #ffffff08;border-radius:0;background:none}
+.settings-card .notification-actions{margin-top:10px;gap:14px}.settings-card .notification-actions button{font-size:10px}
+.settings-card .muted{margin:8px 0 0;font-size:10px;line-height:1.5}
+.settings-footer{display:flex;gap:14px;justify-content:space-between;align-items:center;padding:5px 2px}
+.settings-footer>span{color:#66707d;font-size:9px}
+.settings-footer>div{display:flex;gap:15px}
+.settings-shortcuts{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:10px;color:#8893a0;margin:15px 0}.settings-shortcuts kbd{font:inherit;color:#c4ccd5}
+.settings-inline-actions{display:flex;gap:13px;margin-top:12px;align-items:center}
+body[data-motion=minimal] #island .sound-garden *,body[data-motion=minimal] #island.music-playing .react-mouth,body[data-motion=minimal] #island.music-playing .roll-peek i,body[data-motion=minimal] #island.music-playing .notch-character{animation:none!important}
+body[data-motion=minimal] #island .notch-stage,body[data-motion=minimal] #island .capsule,body[data-motion=minimal] #island .notch-stage::after{transition:none!important}
+@media(prefers-reduced-motion:reduce){#island .sound-garden *,#island.music-playing .react-mouth,#island.music-playing .roll-peek i,#island.music-playing .notch-character{animation:none!important}#island .notch-stage,#island .capsule,#island .notch-stage::after{transition:none!important}}
+
+.quick-find{position:absolute;z-index:10;left:18px;right:18px;top:57px;padding:12px;background:#15191f;border:1px solid #ffffff14;border-radius:15px;box-shadow:0 18px 40px #0009;max-height:calc(100vh - 140px);overflow:auto}
+.quick-find input{width:100%;background:#0d1116;padding:11px 12px;font-size:12px;border-color:#ffffff0d}
+.quick-find-results{display:flex;flex-direction:column;gap:3px;margin-top:9px}
+.quick-find-results button{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:10px 11px;text-align:left;border-radius:9px;color:#d0d6df;font-size:11px}
+.quick-find-results button:hover,.quick-find-results button:focus-visible{background:#ffffff08}
+.quick-find-results button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quick-find-results small,.quick-find-results p{color:#747f8d;font-size:10px}
+#island .panel{position:relative}
+@media(max-width:440px){#island .wordmark{min-width:57px}#island .brand-mark{width:20px;height:20px}#island #ponii-wordmark{width:43px}#island .panel-companion,#island.compact-layout .panel-companion{width:56px;flex-basis:56px}#island .header-actions>.icon-button{width:23px;height:23px}}
+
+#island .quick-find{position:relative;inset:auto;margin:0 20px 14px;max-height:220px;flex-shrink:0;box-shadow:0 8px 20px #0002}
+
+#island.app-notice .device-notice>button.app-notice-open,#island.app-notice .panel-device-notice>button.app-notice-open{display:flex;align-items:flex-start;justify-content:flex-start;width:auto;height:auto;min-height:28px;flex:1 1 0;min-width:0;padding:0;background:transparent;text-align:left}
+
+#island .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}

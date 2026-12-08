@@ -1,0 +1,21 @@
+/* Keep the panel and its reminders usable on shorter laptop displays. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 24px);
+}
+.header, .hero, .tabs, footer { flex-shrink: 0; }
+.content { min-height: 0; flex-shrink: 1; }
+.expanded.has-reminder .panel { max-height: calc(100vh - 160px); }
+.reminder { max-height: 132px; overflow-y: auto; }
+@media (max-width: 420px) {
+  .hero { margin-inline: 14px; padding-inline: 12px; }
+  .hero h1 { font-size: 18px; }
+  .hero p { max-width: 210px; }
+  .hero-face { width: 62px; height: 60px; }
+  .tabs { margin-inline: 14px; }
+  .tab { gap: 4px; font-size: 10px; }
+  .content { padding-inline: 16px; }
+  .version { display: none; }
+  .has-reminder:not(.expanded) { width: min(390px, calc(100vw - 32px)); }
+}

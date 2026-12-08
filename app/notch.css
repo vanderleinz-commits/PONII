@@ -1,0 +1,111 @@
+:root { color-scheme: dark; }
+body[data-character=duck] { --notch-color: #f7f1df; }
+body[data-character=mellow] { --notch-color: #f4ceab; }
+body[data-character=sleepy] { --notch-color: #f7be32; }
+.island { width: 332px; margin: 0 auto; filter: drop-shadow(0 12px 18px #0006); }
+.island.expanded { width: min(640px, calc(100vw - 48px)); }
+.capsule {
+  width: 100%; height: 84px; padding: 0; display: block;
+  border: 0; border-radius: 0; background: var(--notch-color, #f7f1df);
+  mask-image: url('notch-mask.svg'); mask-size: 100% 100%; mask-repeat: no-repeat;
+}
+.capsule:hover { background: var(--notch-color, #f7f1df); }
+.capsule:active:not(:disabled) { transform: none; }
+.capsule:focus-visible { outline: none; box-shadow: inset 0 -3px 0 #30251e66; }
+.capsule .face-wrap { position: absolute; inset: 0; width: 100%; height: 100%; }
+.notch-character { display: block; width: 100%; height: 100%; fill: #24211e; }
+.notch-name { position: absolute; bottom: 9px; left: 0; right: 0; text-align: center; font-size: 8px; font-weight: 600; letter-spacing: 2px; color: #30251e99; pointer-events: none; }
+.notch-eyes { transform-box: fill-box; transform-origin: center; animation: notch-blink 6.8s infinite; }
+.notch-gaze { animation: notch-glance 9s ease-in-out infinite; }
+.notch-brows { transform-box: fill-box; transform-origin: center; animation: notch-curious 7s ease-in-out infinite; }
+.notch-smirk { animation: notch-smirk 7s ease-in-out infinite; }
+.notch-beak { transform-box: fill-box; transform-origin: center; animation: notch-chirp 5s ease-in-out infinite; }
+.notch-cheeks { animation: notch-blush 5s ease-in-out infinite; }
+.notch-sleepy-eyes { animation: notch-doze 6s ease-in-out infinite; }
+.notch-yawn { transform-box: fill-box; transform-origin: center; animation: notch-yawn 6s ease-in-out infinite; }
+@keyframes notch-blink { 0%, 42%, 46%, 100% { transform: scaleY(1); } 44% { transform: scaleY(.08); } }
+@keyframes notch-glance { 0%, 25%, 80%, 100% { transform: translateX(0); } 40%, 65% { transform: translateX(13px); } }
+@keyframes notch-curious { 0%, 30%, 70%, 100% { transform: translateY(0); } 45%, 55% { transform: translateY(-3px); } }
+@keyframes notch-smirk { 0%, 35%, 75%, 100% { transform: translateY(0); } 50%, 60% { transform: translateY(-2px); } }
+@keyframes notch-chirp { 0%, 60%, 85%, 100% { transform: scaleY(1); } 68%, 78% { transform: scaleY(1.4); } 73% { transform: scaleY(.85); } }
+@keyframes notch-blush { 0%, 50%, 100% { opacity: .55; } 70% { opacity: 1; } }
+@keyframes notch-doze { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+@keyframes notch-yawn { 0%, 25%, 75%, 100% { transform: scaleY(1); } 45%, 55% { transform: scaleY(1.6); } }
+.panel {
+  background: #090a0c; border-radius: 0 0 29px 29px; border-color: #ffffff12; border-top: 0;
+  max-height: calc(100vh - 12px); animation: notch-reveal .32s cubic-bezier(.2, 1, .3, 1);
+}
+.expanded::before, .expanded::after { content: ''; position: absolute; top: 0; width: 18px; height: 18px; pointer-events: none; }
+.expanded::before { left: -17px; background: radial-gradient(circle at 0 100%, transparent 17px, #090a0c 17.5px); }
+.expanded::after { right: -17px; background: radial-gradient(circle at 100% 100%, transparent 17px, #090a0c 17.5px); }
+.header { padding: 17px 25px 13px; }
+.wordmark { gap: 9px; letter-spacing: -.2px; font-size: 15px; }
+.brand-mark { background: #e8bc98; width: 25px; height: 25px; border-radius: 8px; font-size: 21px; padding: 0 0 4px; }
+.version { color: #616861; font-size: 8px; margin-left: 8px; letter-spacing: 1px; }
+.header-actions { gap: 6px; }
+.hero { margin: 0 24px 17px; padding: 15px 19px; background: linear-gradient(110deg, #1b1c1c, #121514); border-color: #ffffff06; min-height: 125px; }
+.hero h1 { font-size: 25px; letter-spacing: -.8px; margin: 7px 0 4px; }
+.hero p { max-width: 400px; font-size: 10px; }
+.hero-face { width: 92px; height: 84px; }
+.hero-face .character { border-radius: 23px; }
+.day-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.day-pills button { display: inline-flex; gap: 5px; align-items: center; color: #9fae9a; background: #ffffff05; border: 1px solid #ffffff05; padding: 4px 7px; border-radius: 6px; font-size: 8px; }
+.day-pills button:hover { background: #ffffff0e; color: #dfcfb8; }
+.day-pills svg { width: 10px; height: 10px; }
+.tabs { margin-inline: 24px; background: #151719; }
+.tab { padding: 10px 5px; }
+.tab.active { background: #303333; }
+.content { padding: 23px 25px 20px; max-height: calc(100vh - 327px); min-height: 0; }
+footer { background: #0d0f10; padding: 12px 25px 15px; }
+.task-row { padding-block: 13px; }
+.add-task { background: #1b1e20; }
+.empty { padding-top: 28px; padding-bottom: 24px; }
+.task-row:hover .row-action { color: #c7bba7; }
+.water-card { background: #172126; }
+.note-editor { background: #202221; }
+.note-card { background: #151819; }
+.note-preview > span { max-width: 425px; }
+.timer-dial { width: 178px; height: 178px; margin: 16px auto; }
+.character-option { background: #141718; }
+.character-option > .character { height: 80px; }
+.character-option.chosen { background: #2b241f; }
+.settings-form input, .settings-form select { background: #1b1f20; }
+.native-settings { border: 1px solid #ffffff0b; border-radius: 14px; background: #131718; padding: 16px; margin-bottom: 19px; }
+.native-settings h3 { margin: 0 0 14px; color: #c8c9be; font-size: 11px; font-weight: 500; }
+.native-settings > label { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #a6b09f; font-size: 10px; margin: 12px 0; }
+.native-settings > label:first-of-type { flex-direction: column; align-items: stretch; }
+.native-settings select { width: 100%; background: #1e2424; font-size: 10px; }
+.native-settings input { accent-color: #e8bc98; width: 15px; height: 15px; }
+.native-settings .muted { font-size: 9px; margin: 10px 0 0; }
+#desktop-feedback { color: #c5b095; }
+.has-reminder:not(.expanded) { width: 420px; }
+.has-reminder:not(.expanded) .capsule { width: 332px; }
+.reminder { background: #0f1214; border-color: #ffffff14; }
+.expanded.has-reminder .panel { max-height: calc(100vh - 150px); }
+.expanded.has-reminder .content { max-height: calc(100vh - 470px); }
+@media(min-width: 600px) {
+  .drink-buttons { max-width: 340px; }
+  .focus-task-label, #focus-task, .timer-controls { max-width: 370px; margin-inline: auto; }
+  .focus-task-label { margin-bottom: 7px; }
+  #focus-task { display: block; }
+  .character-grid { gap: 12px; }
+}
+@media(max-width: 520px) {
+  .hero h1 { font-size: 19px; }
+  .hero-face { width: 65px; height: 65px; }
+  .hero { margin-inline: 18px; padding: 12px; min-height: 115px; }
+  .tabs { margin-inline: 18px; }
+  .content { padding-inline: 19px; }
+  .day-pills { gap: 4px; }
+  .day-pills button { font-size: 7px; padding: 4px; }
+  .has-reminder:not(.expanded) { width: min(420px, calc(100vw - 40px)); }
+  .version { display: none; }
+}
+@media(max-height: 650px) {
+  .hero { min-height: 100px; margin-bottom: 12px; }
+  .hero h1 { font-size: 20px; }
+  .hero-face { width: 68px; height: 65px; }
+  .content { max-height: calc(100vh - 290px); }
+  .timer-dial { width: 145px; height: 145px; margin: 10px auto; }
+}
+@keyframes notch-reveal { from { opacity: .2; clip-path: inset(0 0 70% 0 round 0 0 28px 28px); } to { opacity: 1; clip-path: inset(0 round 0 0 28px 28px); } }

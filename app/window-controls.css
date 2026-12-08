@@ -1,0 +1,7 @@
+.easy-shortcuts{margin:18px 0;padding:16px;border-radius:14px;border:1px solid #ffffff0d;background:#ffffff04}
+.easy-shortcuts h4{margin:0 0 12px;font-size:13px;color:#d6ede3;font-weight:600}
+.easy-shortcuts dl{margin:0;display:grid;gap:12px}
+.easy-shortcuts dl>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.easy-shortcuts dt{font-size:12px;color:#bac7ca}.easy-shortcuts dd{margin:0;font-size:11px;color:#aab9b9;white-space:nowrap}
+.easy-shortcuts kbd{font-family:inherit;display:inline-block;padding:4px 7px;border-radius:6px;background:#ffffff08;border:1px solid #ffffff12;color:#d5e9df;box-shadow:0 2px 0 #0003}
+.easy-shortcuts p{font-size:11px;line-height:1.6;margin:12px 0 0;color:#8e9da6}

@@ -1,0 +1,137 @@
+/* A quiet face, with useful information only on its folded hem. */
+#island .notch-name{display:none}
+#island.rolled:not(.expanded){width:268px}
+#island.rolled .notch-stage{height:34px}
+#island.rolled .notch-stage::after{height:9px;opacity:.45}
+.roll-clock{position:absolute;left:25px;top:9px;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--notch-ink,#30251e);letter-spacing:.3px}
+#island .roll-peek{top:15px;gap:11px}
+#island .roll-peek i{height:3px;width:6px;background:var(--notch-ink,#30251e)}
+.roll-battery{position:absolute;right:23px;top:10px;display:flex;align-items:center;gap:7px;color:var(--notch-ink,#30251e);font-size:10px;font-weight:650;font-variant-numeric:tabular-nums}
+.battery-shell{position:relative;display:block;width:19px;height:10px;border:1.3px solid currentColor;border-radius:3px;padding:1.5px}
+.battery-shell::after{content:'';position:absolute;right:-3px;top:2px;width:2px;height:4px;border-radius:1px;background:currentColor;opacity:.65}
+.battery-shell i{display:block;height:100%;width:var(--battery-level,0%);background:currentColor;border-radius:1px;transition:width .5s}
+.roll-battery.charging .battery-shell i{opacity:.55}.roll-battery.low .battery-shell{color:#b63838}
+#island .roll-alert{right:12px;top:14px}
+#island.app-notice:not(.expanded){width:380px;max-width:100%}
+#island.app-notice:not(.expanded) .notch-stage{height:178px}
+#island.app-notice .device-notice{left:23px;right:23px;bottom:15px;padding-top:12px;gap:10px;align-items:flex-start;justify-content:flex-start}
+#island.app-notice .app-notice-avatar{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:10px;background:color-mix(in srgb,var(--notch-ink) 12%,transparent);font-size:14px;font-weight:750;color:inherit;max-width:none}
+#island.app-notice .app-notice-text{flex:1;max-width:none;gap:4px;overflow:hidden}
+#island.app-notice .app-notice-text small{display:flex;align-items:center;gap:6px;font-size:10px;opacity:.75;line-height:1.25}
+.app-notice-text time{margin-left:auto;flex-shrink:0;font-size:9px;opacity:.8;font-variant-numeric:tabular-nums}
+#island.app-notice .app-notice-text b{font-size:12px;line-height:1.3}
+#island.app-notice .app-notice-text .app-notice-body{font-size:11px;line-height:1.4;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:none}
+#island.app-notice [data-notice-action=dismiss]{width:23px;height:23px;flex:0 0 23px;border-radius:7px;opacity:.7}
+#island.app-notice [data-notice-action=dismiss]:hover{background:#80808022;opacity:1}
+#island.app-notice .panel-device-notice{padding:12px;gap:10px;border:1px solid #b9d5aa25;border-radius:13px}
+/* Each mouth keeps its drawing and moves from its own centre. */
+#island:not(.rolled) .react-mouth{animation:mouth-idle 6.7s ease-in-out infinite;transform-box:fill-box;transform-origin:center;translate:calc(var(--look-x,0px) * .22) calc(var(--look-y,0px) * .3)}
+#island .duck .react-mouth{animation-duration:5.3s}
+#island .deadpan .react-mouth{animation-duration:9s}
+#island .sleepy .react-mouth{animation:mouth-yawn 9s ease-in-out infinite}
+#island .cinder .react-mouth{animation:mouth-oh 5s ease-in-out infinite}
+#island .gengar .react-mouth{animation-duration:7.5s}
+#island .rose .react-mouth{animation-duration:5.8s}
+#island[data-reaction=connect] .react-mouth,#island[data-reaction=welcome] .react-mouth{animation:mouth-greet .7s ease-in-out 2}
+#island[data-reaction=disconnect] .react-mouth{animation:mouth-oh .8s ease-in-out 2}
+#island[data-reaction=play] .react-mouth{animation:mouth-hum .65s ease-in-out 3}
+#island[data-reaction=pause] .react-mouth{animation:mouth-settle .8s ease-out}
+#island[data-reaction=task] .react-mouth{animation:mouth-hum .55s ease-in-out infinite!important}
+@keyframes mouth-idle{0%,65%,100%{transform:scale(1)}76%{transform:scale(1.08,.88) rotate(-2deg)}86%{transform:scale(.96,1.12) rotate(1deg)}}
+@keyframes mouth-yawn{0%,65%,100%{transform:scale(1)}78%,84%{transform:translateY(1px) scale(.88,1.35)}}
+@keyframes mouth-oh{0%,100%{transform:scale(1)}50%{transform:scale(.9,1.22) translateY(1px)}}
+@keyframes mouth-greet{0%,100%{transform:scale(1)}50%{transform:scale(1.15,1.22) rotate(-3deg)}}
+@keyframes mouth-hum{0%,100%{transform:scale(1.08,.85)}45%{transform:scale(.93,1.3) rotate(2deg)}}
+@keyframes mouth-settle{0%{transform:scale(.9,1.2)}100%{transform:scale(1)}}
+body[data-motion=minimal] #island .react-mouth{animation:none!important;translate:none}
+@media(prefers-reduced-motion:reduce){#island .react-mouth{animation:none!important;translate:none}}
+
+#island.app-notice .app-notice-icon{width:29px;height:29px;object-fit:contain;flex:0 0 29px;border-radius:7px}
+
+.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:580px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#island .roll-clock{display:flex;align-items:center;gap:6px}
+.roll-network{display:inline-flex;color:inherit}
+.roll-network svg{width:13px;height:13px}
+.roll-network .network-slash{display:none}
+.roll-network.offline .network-slash{display:block}
+.roll-network.offline{opacity:.65}
+#island .roll-network{position:absolute;left:62px;top:10px;color:var(--notch-ink,#30251e)}
+
+#island .fold-notice[hidden]{display:none}
+.fold-notice{
+  position:absolute;inset:0 16px;z-index:5;display:flex;align-items:center;gap:4px;
+  color:var(--notch-ink,#30251e);
+}
+.fold-notice .app-notice-open{align-items:center;gap:7px;min-height:30px;padding:2px 4px}
+.fold-notice .app-notice-icon,.fold-notice>svg{width:14px;height:14px;object-fit:contain;flex:none}
+.fold-notice .notice-text{display:grid;gap:0;flex:1;min-width:0}
+.fold-notice .notice-text :is(small,b){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15}
+.fold-notice .notice-text small{font-size:9px;opacity:.78}
+.fold-notice .notice-text b{font-size:11px}
+.fold-notice :is(time,.app-notice-body){display:none}
+.fold-notice [data-notice-action=dismiss]{display:grid;place-items:center;width:22px;height:24px;padding:4px;color:inherit;flex:none;background:transparent}
+.fold-notice [data-notice-action=dismiss] svg{width:12px;height:12px}
+#island.fold-notice-active #fold-notice{animation:fold-notice-slide 2850ms ease-in-out var(--notice-delay,0ms) both}
+#island.fold-notice-active #unroll-button{animation:fold-status-slide 2850ms ease-in-out var(--notice-delay,0ms) both}
+@keyframes fold-notice-slide{
+  0%,7%,93%,100%{opacity:0;transform:translateX(22px)}
+  15%,85%{opacity:1;transform:translateX(0)}
+}
+@keyframes fold-status-slide{
+  0%,100%{opacity:1;transform:translateX(0)}
+  7%,93%{opacity:0;transform:translateX(-18px)}
+}
+body[data-motion=minimal] #island.fold-notice-active #fold-notice,
+body[data-motion=minimal] #island.fold-notice-active #unroll-button{animation:none}
+body[data-motion=minimal] #island.fold-notice-active #unroll-button{opacity:0}
+@media(prefers-reduced-motion:reduce){
+  #island.fold-notice-active #fold-notice,#island.fold-notice-active #unroll-button{animation:none}
+  #island.fold-notice-active #unroll-button{opacity:0}
+}
+#island :is(#device-notice,#panel-device-notice)[hidden]{display:none}
+#island #device-notice:not([hidden]){z-index:5;pointer-events:auto}
+#island.app-notice:not(.expanded):not(.rolled) .notch-stage{height:178px}
+.battery-bolt{display:none;position:absolute;width:8px;height:9px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.roll-battery.charging .battery-bolt{display:block}
+.roll-battery.charging .battery-shell i{opacity:.20}
+
+#island .roll-track[hidden]{display:none}
+#island .roll-track{position:absolute;inset:0 26px;display:block;font-size:11px;font-weight:650;color:var(--notch-ink,#30251e)}
+#island.roll-now-playing #unroll-button>:not(.roll-track){visibility:hidden}
+
+#island .roll-track:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px}
+.roll-track-label{min-width:0;padding-inline-end:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.4}
+
+.roll-record{
+  position:relative;flex:0 0 23px;height:23px;overflow:hidden;border-radius:50%;
+  border:1px solid #111;background:repeating-radial-gradient(circle,#171717 0 1px,#383838 2px 3px);
+}
+.roll-record::after{
+  content:'';position:absolute;inset:8px;border-radius:50%;
+  background:#c28d59;box-shadow:inset 0 0 0 2px #dcb68e;
+}
+.roll-record::before{
+  content:'';position:absolute;top:3px;left:5px;width:6px;height:3px;
+  border-top:1px solid #b2b2b2;border-radius:50%;transform:rotate(-28deg);
+}
+.roll-record-art:not([hidden]){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.rolled.roll-now-playing:not(.fold-notice-active) .roll-record{animation:roll-record-spin 4s linear infinite}
+@keyframes roll-record-spin{to{transform:rotate(1turn)}}
+body[data-motion=minimal] .rolled.roll-now-playing .roll-record{animation:none}
+@media(prefers-reduced-motion:reduce){.rolled.roll-now-playing .roll-record{animation:none}}
+
+#island.fold-task-notice #fold-notice{animation-name:fold-task-slide;animation-duration:120000ms}
+#island.fold-task-notice #unroll-button{animation-name:fold-task-status;animation-duration:120000ms}
+@keyframes fold-task-slide{
+  0%,.17%,99.83%,100%{opacity:0;transform:translateX(22px)}
+  .36%,99.64%{opacity:1;transform:translateX(0)}
+}
+@keyframes fold-task-status{
+  0%,100%{opacity:1;transform:translateX(0)}
+  .17%,99.83%{opacity:0;transform:translateX(-18px)}
+}
+body[data-motion=minimal] #island.fold-task-notice :is(#fold-notice,#unroll-button){animation:none}
+@media(prefers-reduced-motion:reduce){
+  #island.fold-task-notice :is(#fold-notice,#unroll-button){animation:none}
+}

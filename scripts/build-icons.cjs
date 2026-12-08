@@ -1,0 +1,2 @@
+const {execFileSync}=require('node:child_process'),path=require('node:path');const root=path.resolve(__dirname,'..');
+execFileSync(path.join(process.env.WINDIR||'C:/Windows','Microsoft.NET/Framework64/v4.0.30319/csc.exe'),['/nologo','/platform:x64','/optimize+','/r:System.Drawing.dll','/r:System.Web.Extensions.dll','/out:'+path.join(root,'native/bin/Vanotch.IconBridge.exe'),path.join(root,'native/IconBridge.cs')],{stdio:'inherit',windowsHide:true});

@@ -1,0 +1,22 @@
+/* Each companion uses transform-only details; no extra timers or bitmap assets. */
+.momo-ear,.pixel-antenna,.pixel-signal,.luma-orbit,.luma-star { transform-box:fill-box; transform-origin:center; }
+.momo-ear { transform-origin:center bottom; animation:momo-twitch 6.8s ease-in-out infinite; }
+.momo-ear-right { animation-delay:.35s; }
+.pixel-antenna { transform-origin:center bottom; animation:pixel-bob 3.6s ease-in-out infinite; }
+.pixel-signal { animation:pixel-glow 3.6s ease-in-out infinite; }
+.luma-orbit { animation:luma-orbit 7s ease-in-out infinite; }
+.luma-star { animation:luma-twinkle 4.4s ease-in-out infinite; }
+.luma-star-right { animation-delay:1.6s; }
+.momo .live-eyes { animation-delay:.8s; }
+.pixel .live-eyes { animation-delay:2.6s; }
+.luma .live-eyes { animation-delay:1.8s; }
+@keyframes momo-twitch { 0%,65%,85%,100%{rotate:0deg}70%{rotate:-9deg}75%{rotate:5deg}80%{rotate:-4deg} }
+@keyframes pixel-bob { 0%,100%{rotate:-6deg;translate:0 0}50%{rotate:6deg;translate:0 -1px} }
+@keyframes pixel-glow { 0%,100%{opacity:.5}50%{opacity:1} }
+@keyframes luma-orbit { 0%,100%{rotate:-4deg;translate:-1px 0}50%{rotate:4deg;translate:1px -1px} }
+@keyframes luma-twinkle { 0%,100%{scale:.8;opacity:.55;rotate:-8deg}50%{scale:1.12;opacity:1;rotate:8deg} }
+[data-reaction=connect] .momo-ear,[data-reaction=task] .momo-ear { animation-duration:.65s; }
+[data-reaction=play] .pixel-antenna,[data-reaction=task] .pixel-antenna { animation-duration:.65s; }
+[data-reaction=connect] .luma-star,[data-reaction=task] .luma-star { animation-duration:.7s; }
+body[data-motion=minimal] :is(.momo-ear,.pixel-antenna,.pixel-signal,.luma-orbit,.luma-star) { animation:none!important; }
+@media(prefers-reduced-motion:reduce) { :is(.momo-ear,.pixel-antenna,.pixel-signal,.luma-orbit,.luma-star) { animation:none!important; } }

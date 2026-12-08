@@ -1,0 +1,18 @@
+/* Drawing, fills, outlines and clip paths stay untouched. Only groups move. */
+#island[data-groove] .notch-character.grumpy,
+#island[data-groove] .grumpy .face-drift,
+#island[data-groove] .grumpy .grumpy-eyes,
+#island[data-groove] .grumpy .grumpy-gaze,
+#island[data-groove] .grumpy .grumpy-glint,
+#island[data-groove] .grumpy .grumpy-frown{animation:none!important}
+#island[data-groove] .notch-character.grumpy,
+#island[data-groove] .grumpy .face-drift{transform:none!important}
+#island[data-groove] .grumpy .react-gaze{translate:none!important}
+#island[data-groove] .grumpy .grumpy-frown{transform:none!important;scale:1!important;rotate:0deg!important;translate:0 0!important}
+#island[data-groove] .grumpy .grumpy-eyes{translate:0 0!important;rotate:0deg!important}
+.reluctant-body{transform-box:fill-box;transform-origin:50% 72%}
+#island[data-groove] .grumpy .grumpy-eyes{transform-box:fill-box;transform-origin:center}
+/* This character's enjoyment is in its face, not extra decorations. */
+body[data-character=grumpy] #island[data-groove] .music-visuals{visibility:hidden}
+body[data-motion=minimal] #island .reluctant-body{transform:none!important}
+@media(prefers-reduced-motion:reduce){#island .reluctant-body{transform:none!important}}

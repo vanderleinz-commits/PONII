@@ -1,0 +1,3 @@
+const {execFileSync}=require('node:child_process'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),output=path.resolve(process.argv[2]||path.join(root,'native/bin/Your Space.exe'));fs.mkdirSync(path.dirname(output),{recursive:true});
+execFileSync(path.join(process.env.WINDIR||'C:/Windows','Microsoft.NET/Framework64/v4.0.30319/csc.exe'),['/nologo','/target:winexe','/platform:x64','/optimize+','/r:System.Windows.Forms.dll','/win32icon:'+path.join(root,'app/icon.ico'),'/out:'+output,path.join(root,'native/Launcher.cs')],{windowsHide:true,stdio:'inherit'});

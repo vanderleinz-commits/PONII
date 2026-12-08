@@ -1,0 +1,29 @@
+{
+  "name": "ponii-desktop",
+  "version": "2.8.47",
+  "description": "Ruang kecilmu di tepi layar Windows.",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/core.test.cjs tests/storage.test.cjs tests/music.test.cjs tests/media-cache.test.cjs tests/extras.test.cjs tests/front-camera.test.cjs tests/app-icons.test.cjs tests/phone-camera.test.cjs tests/v13.test.cjs tests/task-reminders.test.cjs tests/efficiency.test.cjs tests/v17.test.cjs tests/lyrics.test.cjs tests/file-tray.test.cjs tests/yourspace-brand.test.cjs tests/basket-physics.test.cjs tests/window-controls.test.cjs tests/notifications.test.cjs",
+    "build:devices": "node scripts/build-devices.cjs",
+    "build:media": "node scripts/build-media.cjs",
+    "test:music": "node tests/music-smoke.cjs",
+    "test:compact": "node tests/v13-smoke.cjs",
+    "test:effects": "node tests/music-effects-smoke.cjs",
+    "pack": "node scripts/pack.cjs",
+    "build:icons": "node scripts/build-icons.cjs",
+    "test:v13": "node tests/v13-smoke.cjs",
+    "test:v14": "node tests/v14-smoke.cjs",
+    "test:v15": "node tests/v15-smoke.cjs",
+    "test:v17": "node tests/v17-smoke.cjs",
+    "build:notifications": "node scripts/build-notifications.cjs",
+    "build:battery": "node scripts/build-battery.cjs"
+  },
+  "devDependencies": {
+    "electron": "44.9.0",
+    "playwright": "1.64.1",
+    "rcedit": "5.0.2"
+  }
+}

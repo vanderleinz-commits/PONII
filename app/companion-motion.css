@@ -1,0 +1,172 @@
+/* Keep the hit targets and curtain geometry still. Only the artwork breathes. */
+#island #capsule-face,#island #panel-companion-face{transform-origin:50% 62%}
+#island[data-motion-surface=face][data-motion-mood=idle]:not(.motion-caught) #capsule-face{animation:companion-breathe 7.8s ease-in-out infinite}
+#island[data-motion-surface=face]:not(.tracking-cursor):not([data-groove]) .react-gaze{animation:companion-wonder 13s ease-in-out infinite}
+#island[data-motion-surface=face][data-motion-mood=listening]:not([data-groove]) #capsule-face,
+#island[data-motion-surface=panel][data-motion-mood=listening]:not([data-groove]) #panel-companion-face{animation:companion-sway 2.6s cubic-bezier(.45,0,.35,1) infinite}
+/* Replace the old full-SVG bounce so movements do not stack. */
+#island[data-motion-surface] .notch-character{animation:none!important}
+#island[data-motion-surface=face][data-motion-mood=listening]:not([data-groove]) .react-brows{animation:companion-brows 5.2s ease-in-out infinite}
+#island[data-motion-surface=face].motion-caught:not([data-groove]) #capsule-face{animation:companion-caught 1.15s ease-out both}
+#island[data-motion-surface=face].motion-caught:not([data-groove]) .react-gaze{animation:companion-side-eye 1.15s ease-in-out both}
+#island[data-motion-surface=face] .sound-orbit{display:none}
+#island[data-motion-surface=face] .sound-ribbon{bottom:4px;height:6px;opacity:.22;left:48px;right:48px}
+#island[data-motion-surface=face] .sound-ribbon i{height:5px;max-width:5px}
+#island[data-motion-surface=fold] .roll-peek{animation:none;translate:0 0}
+#island[data-motion-surface=fold] .roll-peek i{height:4px;animation:companion-peek 9s ease-in-out infinite;transform-origin:center}
+#island[data-motion-surface=rest] #capsule-face,#island[data-motion-surface=rest] #panel-companion-face{animation:none!important}
+#island[data-motion-surface=rest] :is(#capsule-face,#panel-companion-face,.roll-peek,.music-visuals),
+#island[data-motion-surface=rest] :is(#capsule-face,#panel-companion-face,.roll-peek,.music-visuals) *{animation-play-state:paused!important}
+@keyframes companion-breathe{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-1.3px) scale(1.006,1.013)}70%{transform:translateY(.5px) scale(1.002,.996)}}
+@keyframes companion-wonder{0%,20%,49%,72%,100%{translate:0 0}29%,39%{translate:2px 1px}80%,88%{translate:-2px -.5px}}
+@keyframes companion-sway{0%,100%{transform:translate(-1px,0) rotate(-1.2deg) scale(1)}25%{transform:translate(0,2px) rotate(0) scale(1.009,.98)}50%{transform:translate(1px,-.6px) rotate(1.2deg) scale(.998,1.009)}75%{transform:translate(0,1.5px) rotate(0) scale(1.006,.985)}}
+@keyframes companion-brows{0%,65%,100%{translate:0 0}76%,86%{translate:0 -1px}}
+@keyframes companion-caught{0%,18%{transform:rotate(1deg) translateY(1px)}55%{transform:rotate(-.7deg)}100%{transform:none}}
+@keyframes companion-side-eye{0%,18%,100%{translate:0 0}40%,78%{translate:3px 0}}
+@keyframes companion-peek{0%,22%,32%,70%,100%{transform:translateX(0) scaleY(1)}25%,29%{transform:translateX(1.5px) scaleY(1)}73%,82%{transform:translateX(-1.5px) scaleY(1)}89%,93%{transform:scaleY(1)}91%{transform:scaleY(.15)}}
+@media(prefers-reduced-motion:reduce){#island #capsule-face,#island #panel-companion-face{animation:none!important}}
+#island[data-motion-surface=fold][data-motion-mood=listening] .roll-peek i{animation:companion-fold-dance 1.3s ease-in-out infinite}
+#island[data-motion-surface=fold][data-motion-mood=listening] .roll-peek i:nth-child(2){animation-delay:-.32s}
+@keyframes companion-fold-dance{0%,100%{transform:translateY(0) rotate(-6deg) scaleY(.8)}50%{transform:translateY(-1.3px) rotate(6deg) scaleY(1.15)}}
+#island #music-visuals{display:none} #island.music-playing:not(.rolled):not(.expanded) .notch-stage{box-shadow:none}
+
+.speaking-mouth,.welcome-caption{display:none}
+#notch-stage.saying-welcome:not([hidden]) .welcome-caption{
+  position:absolute;display:block;bottom:6px;left:0;right:0;
+  color:var(--notch-ink,#30251e);font-size:10px;font-weight:650;text-align:center;pointer-events:none;
+}
+#island:not(.rolled):not(.device-active) #notch-stage.saying-welcome .speaking-mouth{
+  display:block;opacity:0;transform-box:fill-box;transform-origin:center;
+  animation:mouth-welcome 960ms 180ms ease-in-out both;
+}
+#island:not(.rolled):not(.device-active) #notch-stage.saying-welcome :is(.grumpy-frown,.live-mouth){
+  animation:welcome-rest-mouth 960ms 180ms linear both!important;
+}
+@keyframes mouth-welcome{
+  0%,7%,94%,100%{opacity:0;transform:scale(.75,.12)}
+  22%{opacity:1;transform:scale(.82,.8)}
+  37%{opacity:1;transform:scale(1,1)}
+  53%{opacity:1;transform:scale(.91,.26)}
+  72%{opacity:1;transform:scale(.73,.78)}
+  88%{opacity:1;transform:scale(.82,.19)}
+}
+@keyframes welcome-rest-mouth{0%,7%,94%,100%{opacity:1}20%,87%{opacity:0}}
+body[data-motion=minimal] #notch-stage.saying-welcome .speaking-mouth{display:none!important}
+body[data-motion=minimal] #notch-stage.saying-welcome :is(.grumpy-frown,.live-mouth){animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  #notch-stage.saying-welcome .speaking-mouth{display:none!important}
+  #notch-stage.saying-welcome :is(.grumpy-frown,.live-mouth){animation:none!important}
+}
+#island:is(.rolled,.device-active) #welcome-caption{display:none}
+
+#island .notice-mouth{width:16px;height:16px;flex:0 0 16px;animation:none}
+#island:not(.ui-hidden).saying-notice:not(.rolled):not(.expanded) #capsule-face .speaking-mouth,
+#island:not(.ui-hidden).saying-notice .notice-mouth .speaking-mouth{
+  display:block;opacity:0;transform-box:fill-box;transform-origin:center;
+  animation:mouth-welcome 960ms 300ms ease-in-out both;
+  animation-play-state:running!important;
+}
+#island:not(.ui-hidden).saying-notice:not(.rolled):not(.expanded) #capsule-face :is(.grumpy-frown,.live-mouth){
+  animation:welcome-rest-mouth 960ms 300ms linear both!important;
+  animation-play-state:running!important;
+}
+body[data-motion=minimal] #island .notice-mouth,
+body[data-motion=minimal] #island.saying-notice .speaking-mouth{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  #island .notice-mouth,#island.saying-notice .speaking-mouth{display:none!important}
+}
+
+#island[data-motion-surface=face]:not(.tracking-cursor) .sky .react-gaze{
+  animation:sky-look-around 7s ease-in-out infinite;
+}
+#island.tracking-cursor .sky .react-gaze{translate:calc(var(--look-x,0px) * 3) calc(var(--look-y,0px) * 4)}
+@keyframes sky-look-around{
+  0%,12%,42%,70%,100%{translate:0 0}
+  23%,31%{translate:8px -6px}
+  52%,60%{translate:-8px 6px}
+  81%,89%{translate:-6px -7px}
+}
+
+#island[data-motion-surface=face] #capsule-face .ember-eye-left{animation:ember-left-glance 10s ease-in-out infinite}
+#island[data-motion-surface=face] #capsule-face .ember-eye-right{animation:ember-right-glance 10s ease-in-out infinite}
+@keyframes ember-left-glance{
+  0%,66%,89%,100%{d:path("M91 42C91 28 101 19 117 19C133 19 145 28 145 42C145 56 133 65 117 65C101 65 91 56 91 42Z")}
+  72%,83%{d:path("M90 26C107 23 122 48 150 47C145 68 126 75 110 69C92 63 83 44 90 26C90 26 90 26 90 26Z")}
+}
+@keyframes ember-right-glance{
+  0%,66%,89%,100%{d:path("M187 42C187 28 197 19 213 19C229 19 241 28 241 42C241 56 229 65 213 65C197 65 187 56 187 42Z")}
+  72%,83%{d:path("M182 47C204 52 224 38 243 42C243 60 229 72 213 71C196 70 184 61 182 47C182 47 182 47 182 47Z")}
+}
+
+
+#island[data-motion-surface=face]:not(.saying-notice) #notch-stage:not(.saying-welcome) .grumpy .speaking-mouth{
+  display:block;opacity:0;transform-box:fill-box;transform-origin:center;
+  animation:yappers-motion 15s ease-in-out infinite;
+}
+@keyframes yappers-motion{
+  0%{opacity:0;transform:scale(.75,.15)} 1.333333%{opacity:1;transform:scale(1,1)} 2.333333%{opacity:1;transform:scale(.87,.48)}
+  3.333333%{opacity:0;transform:scale(.75,.15)} 4.666667%{opacity:1;transform:scale(1,1)} 5.666667%{opacity:1;transform:scale(.87,.48)}
+  6.666667%{opacity:0;transform:scale(.75,.15)} 8%{opacity:1;transform:scale(1,1)} 9%{opacity:1;transform:scale(.87,.48)}
+  10%{opacity:0;transform:scale(.75,.15)} 11.333333%{opacity:1;transform:scale(1,1)} 12.333333%{opacity:1;transform:scale(.87,.48)}
+  13.333333%{opacity:0;transform:scale(.75,.15)} 14.666667%{opacity:1;transform:scale(1,1)} 15.666667%{opacity:1;transform:scale(.87,.48)}
+  16.666667%{opacity:0;transform:scale(.75,.15)} 18%{opacity:1;transform:scale(1,1)} 19%{opacity:1;transform:scale(.87,.48)}
+  20%{opacity:0;transform:scale(.75,.15)} 21.333333%{opacity:1;transform:scale(1,1)} 22.333333%{opacity:1;transform:scale(.87,.48)}
+  23.333333%{opacity:0;transform:scale(.75,.15)} 24.666667%{opacity:1;transform:scale(1,1)} 25.666667%{opacity:1;transform:scale(.87,.48)}
+  26.666667%{opacity:0;transform:scale(.75,.15)} 28%{opacity:1;transform:scale(1,1)} 29%{opacity:1;transform:scale(.87,.48)}
+  30%{opacity:0;transform:scale(.75,.15)} 31.333333%{opacity:1;transform:scale(1,1)} 32.333333%{opacity:1;transform:scale(.87,.48)}
+33.333333%,100%{opacity:0;transform:scale(.75,.15)}
+}
+
+#island[data-motion-surface=face]:not(.saying-notice) #notch-stage:not(.saying-welcome) .grumpy .grumpy-frown{
+  animation:yappers-frown 15s step-end infinite!important;
+}
+@keyframes yappers-frown{0%{opacity:0}33.333333%,100%{opacity:1}}
+
+.sky-smiling-eyes{opacity:0}
+#island[data-motion-surface=face]:not(.saying-notice) #notch-stage:not(.saying-welcome) .sky .live-eyes{
+  animation:face-soft-blink 7.1s infinite,sky-open-eyes 15s ease-in-out infinite;
+}
+#island[data-motion-surface=face]:not(.saying-notice) #notch-stage:not(.saying-welcome) .sky .sky-smiling-eyes{
+  animation:sky-closed-eyes 15s ease-in-out infinite;
+}
+#island[data-motion-surface=face]:not(.saying-notice) #notch-stage:not(.saying-welcome) .sky .live-mouth{
+  animation:sky-friendly-smile 15s ease-in-out infinite;
+}
+@keyframes sky-open-eyes{
+  0%,66.667%,100%{opacity:1}
+  68.667%,98%{opacity:0}
+}
+@keyframes sky-closed-eyes{
+  0%,66.667%,100%{opacity:0}
+  68.667%,98%{opacity:1}
+}
+@keyframes sky-friendly-smile{
+  0%,66.667%,100%{transform:scale(1)}
+  68.667%,98%{transform:scale(1.45,1.4)}
+}
+
+#island[data-motion-surface=face]:not(.tracking-cursor) .blush .react-gaze{
+  animation:companion-look-around 9s ease-in-out infinite;
+}
+#island.tracking-cursor .blush .react-gaze{
+  translate:calc(var(--look-x,0px) * 2.5) calc(var(--look-y,0px) * 3);
+}
+@keyframes companion-look-around{
+  0%,14%,40%,66%,100%{translate:0 0}
+  23%,30%{translate:7px -5px}
+  49%,57%{translate:-7px 5px}
+  78%,86%{translate:2px -6px}
+}
+
+#island[data-motion-surface=face]:not(.tracking-cursor) .ribbon .react-gaze{
+  animation:ribbon-look-around 9s ease-in-out infinite;
+}
+#island.tracking-cursor .ribbon .react-gaze{
+  translate:calc(var(--look-x,0px) * 1.65) calc(var(--look-y,0px) * 2);
+}
+@keyframes ribbon-look-around{
+  0%,14%,40%,66%,100%{translate:0 0}
+  23%,30%{translate:5px -3px}
+  49%,57%{translate:-5px 3px}
+  78%,86%{translate:0 -4px}
+}

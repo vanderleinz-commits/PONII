@@ -1,0 +1,2 @@
+const test=require('node:test'),assert=require('node:assert/strict'),C=require('../app/front-camera.js');
+test('front camera uses exact device selection with video only',()=>{const front={kind:'videoinput',deviceId:'front',label:'Integrated Front Camera'};assert.equal(C.choose([{kind:'videoinput',deviceId:'back',label:'Rear Camera'},front]),front);assert.equal(C.constraints(front).video.deviceId.exact,'front');assert.equal(C.constraints(front).video.facingMode.ideal,'user');assert.equal(C.constraints(front).audio,false);});

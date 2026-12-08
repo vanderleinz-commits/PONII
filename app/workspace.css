@@ -1,0 +1,121 @@
+/* Ponii workspace: one activity, a familiar face, and a quiet character accent. */
+#island{--panel-accent:color-mix(in srgb,var(--notch-color) 68%,#cdd2f3);transition:width .44s cubic-bezier(.22,1,.36,1),filter .3s}
+#island.morphing{overflow:clip}
+#island.expanded{width:min(660px,calc(100vw - 48px))}
+#island.compact-layout.expanded{width:min(680px,calc(100vw - 40px))}
+#island .panel{animation:none;border-radius:0 0 28px 28px;background:linear-gradient(150deg,color-mix(in srgb,var(--notch-color) 6%,#0b0e12),#0b0e12 55%) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--notch-color) 35%,#22262c),#242832 55%,#31323c) border-box;box-shadow:0 18px 45px #0003,inset 0 1px 0 #ffffff05;max-height:calc(100vh - 24px)}
+.expanded::before{background:radial-gradient(circle at 0 100%,transparent 17px,color-mix(in srgb,var(--notch-color) 6%,#0b0e12) 17.5px)}
+.expanded::after{background:radial-gradient(circle at 100% 100%,transparent 17px,color-mix(in srgb,var(--notch-color) 6%,#0b0e12) 17.5px)}
+#island .header{min-height:68px;padding:13px 21px 11px;display:flex;align-items:center;gap:14px;position:relative}
+#island .wordmark{min-width:88px;flex:1;gap:8px}
+#island .brand-mark{width:25px;height:25px;padding:0;background:none;border-radius:8px}
+#island .brand-mark img{width:100%;height:100%;object-fit:contain}
+#island .version{display:none}
+.panel-companion{position:relative;width:110px;height:35px;flex:0 0 110px;padding:0;background:var(--notch-color);border-radius:0 0 13px 13px;overflow:hidden;align-self:flex-start;margin-top:-13px;box-shadow:0 4px 13px #0002;transition:background .3s}
+.panel-companion:hover{filter:brightness(1.05)}
+.panel-companion-face{position:absolute;inset:2px 0 0;display:block}
+.panel-companion .notch-character{width:100%;height:100%}
+.panel-companion-status{position:absolute;bottom:2px;left:40%;right:40%;height:2px;border-radius:2px;background:var(--notch-ink);opacity:.2;transform:scaleX(var(--timer-progress,1));transform-origin:left}
+.music-playing .panel-companion-status{animation:companion-signal 2s ease-in-out infinite;opacity:.4}
+@keyframes companion-signal{0%,100%{scale:.4 1}50%{scale:1 1}}
+#island .header-actions{flex:1;justify-content:flex-end;gap:5px}
+#island .panel-layout-switch{border:1px solid #ffffff0a;background:#ffffff03;padding:3px;border-radius:10px;margin:0 2px 0 0}
+#island .panel-layout-switch button{padding:5px 9px;font-size:9px;color:#7f8995}
+#island .panel-layout-switch button[aria-pressed=true]{background:#ffffff0b;color:var(--panel-accent)}
+#island .header-actions>.icon-button{width:26px;height:26px}
+#island .hero{display:none}
+.workspace-context{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 22px 14px;padding-bottom:13px;border-bottom:1px solid #ffffff09}
+.workspace-heading{display:flex;align-items:center;gap:9px;color:#e8ecf0;font-size:14px;font-weight:650;letter-spacing:-.25px}
+.workspace-heading svg{width:16px;height:16px;color:var(--panel-accent)}
+.workspace-meta{display:flex;gap:10px;align-items:center;font-size:10px;color:#78838e}
+.panel-focus-chip{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:7px;background:color-mix(in srgb,var(--panel-accent) 10%,transparent);color:var(--panel-accent);font-size:10px;font-variant-numeric:tabular-nums}
+.panel-focus-chip svg{width:12px;height:12px}
+#island .tabs{background:transparent;border:0;border-radius:0;margin:0 18px 2px;padding:0;gap:3px;grid-template-columns:repeat(7,minmax(0,1fr))}
+#island .tabs .tab{padding:10px 3px;position:relative;color:#7b8591;border-radius:10px;gap:6px;font-size:10px;flex-direction:column}
+#island .tabs .tab svg{width:17px;height:17px}
+#island .tabs .tab.active{color:var(--panel-accent);background:color-mix(in srgb,var(--panel-accent) 8%,transparent);box-shadow:none}
+#island .tabs .tab.active::after{content:'';position:absolute;bottom:0;left:40%;right:40%;height:2px;border-radius:3px;background:var(--panel-accent)}
+#island .content{padding:18px 22px 20px;max-height:calc(100vh - 210px);min-height:0;scrollbar-color:#3b414b transparent}
+#island .content>section:not(.native-settings):not(.profile-card){min-width:0}
+#island footer{background:transparent;padding:11px 22px 13px;font-size:9px;border-top:1px solid #ffffff07}
+#island .status-dot{background:var(--panel-accent)}
+#island .primary,#island .square,#island .start-button,#island .compact-timer-button{background:var(--panel-accent);color:#252630}
+#island .timer-dial #dial-progress{stroke:var(--panel-accent)}
+#island .note-editor,#island .task-schedule-editor{background:#ffffff03;border-color:#ffffff0b}
+#island .note-editor:focus-within{border-color:color-mix(in srgb,var(--panel-accent) 45%,transparent)}
+#island .section-title h2{color:#b8c0c9;font-size:12px}
+#island .compact-content{padding:1px 21px 27px}
+#island.compact-layout .header{min-height:57px;padding:12px 20px 8px}
+#island.compact-layout .panel-companion{width:100px;flex-basis:100px;height:32px;margin-top:-12px}
+#island.compact-layout .brand-mark{width:22px;height:22px}
+#island.compact-layout #ponii-wordmark{width:48px;height:23px}
+.compact-layout .workspace-context{display:none}
+#island .compact-navigation{margin-bottom:12px;min-height:30px;border-bottom:1px solid #ffffff07;padding-bottom:9px}
+#island .compact-module-label{font-size:12px;font-weight:650}
+#island .compact-module-label svg{color:var(--panel-accent);width:15px;height:15px}
+#island .compact-dots button[aria-current=page] i{background:var(--panel-accent)}
+#island .compact-slide[data-enter=next],#island .compact-slide[data-enter=previous]{animation:workspace-slide .3s cubic-bezier(.22,1,.36,1)}
+@keyframes workspace-slide{from{opacity:.3;translate:12px 0}to{opacity:1;translate:0 0}}
+#island .music-view:has(.music-lyrics){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr);column-gap:16px;align-items:start}
+#island .music-view:has(.music-lyrics) .music-heading{grid-column:1/-1;margin:0 0 19px}
+#island .music-view:has(.music-lyrics) .music-record{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+#island .music-view:has(.music-lyrics) .music-art{width:124px;height:124px;border-radius:15px}
+#island .music-view:has(.music-lyrics) .music-meta h2{font-size:20px;line-height:1.35;margin-top:6px}
+#island .music-view:has(.music-lyrics) .music-progress{grid-column:1;grid-row:3;margin-top:17px}
+#island .music-view:has(.music-lyrics) .music-controls{grid-column:1;grid-row:4;justify-content:center;gap:18px;margin:14px 0 8px}
+#island .music-view:has(.music-lyrics) .music-lyrics{grid-column:2;grid-row:2/5;align-self:stretch;min-height:245px;padding:20px 17px;background:linear-gradient(150deg,color-mix(in srgb,var(--panel-accent) 6%,#101319),#101319);border:1px solid #ffffff08;border-radius:18px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#island .music-view .lyrics-current{font-size:23px;line-height:1.5;color:#f1f1f4}
+#island .music-view .lyrics-after{font-size:21px;line-height:1.5;color:#848b99}
+#island .music-view .lyrics-heading{font-size:9px;margin:0 0 10px;color:var(--panel-accent);opacity:.65}
+#island .music-view:has(.music-lyrics) .music-feedback{grid-column:1/-1;grid-row:5;margin-top:12px}
+#island .music-view:has(.music-lyrics) .music-open{grid-column:1/-1;grid-row:6;justify-self:start;margin-top:5px}
+#island .compact-music .music-lyrics.lyrics-compact{background:color-mix(in srgb,var(--panel-accent) 4%,#101319);border-color:#ffffff08;border-radius:12px}
+#island.music-playing:not(.rolled):not(.expanded) .notch-stage{box-shadow:0 3px 0 color-mix(in srgb,var(--notch-ink) 15%,transparent)}
+#island .device-notice{border-color:color-mix(in srgb,var(--notch-ink) 12%,transparent)}
+#island .panel-device-notice{margin:0 20px 13px;background:color-mix(in srgb,var(--panel-accent) 6%,#11151a);border-color:color-mix(in srgb,var(--panel-accent) 18%,transparent);color:#d9e1e8}
+#island .panel-device-notice .app-notice-text b{color:#eef1f5}
+#island .panel-device-notice .app-notice-text small{color:var(--panel-accent)}
+@media(max-width:560px){#island .header,#island.compact-layout .header{gap:6px;padding-inline:14px}#island .panel-companion{width:84px;flex-basis:84px}#island.compact-layout .panel-companion{width:80px;flex-basis:80px}#island .wordmark{min-width:65px;gap:5px}#island .panel-layout-switch button{padding:5px 6px;font-size:8px}#island .header-actions{gap:1px}.workspace-context{margin-inline:16px}.workspace-meta>time{display:none}#island .tabs{margin-inline:12px}#island .tabs .tab{font-size:9px;gap:5px}#island .content{padding-inline:16px}#island .music-view:has(.music-lyrics){column-gap:15px}#island .music-view .lyrics-current{font-size:19px}#island .music-view .lyrics-after{font-size:18px}}
+@media(max-width:440px){#island .panel-companion{width:66px;flex-basis:66px;height:29px}#island.compact-layout .panel-companion{width:66px;flex-basis:66px;height:29px}#island .music-view:has(.music-lyrics){grid-template-columns:1fr}#island .music-view:has(.music-lyrics) .music-lyrics{grid-column:1;grid-row:5;min-height:170px}#island .music-view:has(.music-lyrics) .music-feedback{grid-row:6}#island .music-view:has(.music-lyrics) .music-open{grid-row:7}#island .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}#island .content{max-height:calc(100vh - 275px)}}
+body[data-motion=minimal] #island{transition:none}
+body[data-motion=minimal] #island .panel-companion-status{animation:none}
+@media(prefers-reduced-motion:reduce){#island{transition:none}#island .panel-companion-status{animation:none}}
+
+#island .music-feedback:empty{display:none}
+#island .music-view:has(.music-lyrics) .music-open{margin-inline:0;font-size:10px;padding:8px 12px}
+
+#island.app-notice:not(.task-notice) .device-notice{display:flex;align-items:flex-start;justify-content:flex-start}
+#island.app-notice:not(.task-notice) .device-notice .app-notice-text,#island.app-notice:not(.task-notice) .panel-device-notice .app-notice-text{text-align:left;flex:1;min-width:0;max-width:none}
+#island.expanded #panel-companion{display:none}
+
+.panel-character-picker{padding:5px 8px;color:var(--panel-accent);font-size:10px;white-space:nowrap}
+
+#island .tabs{display:flex;flex-wrap:wrap}
+#island .tabs .tab{flex:1 0 calc(20% - 3px)}
+#island .tabs .tab[hidden]{display:none}
+#island.compact-layout .tabs{display:none}
+.module-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px 18px}
+.module-options .setting-row{margin:0}
+
+#island.expanded{filter:none}
+#island.expanded #panel,
+#island.expanded #panel *{box-shadow:none}
+#island.expanded #panel .fast-app img{filter:none}
+
+#island .compact-navigation{flex-wrap:wrap;justify-content:space-between}
+.compact-module-buttons{display:flex;flex-wrap:wrap;gap:3px}
+.compact-module-buttons button{display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:8px;color:#a2adb9}
+.compact-module-buttons button:hover,.compact-module-buttons button[aria-current=page]{background:#ffffff12;color:var(--panel-accent)}
+.compact-module-buttons button[aria-current=page]{box-shadow:inset 0 -2px var(--panel-accent)}
+.compact-module-buttons svg{width:15px;height:15px}
+
+#island .calendar-module .orbit-clock{width:132px;height:132px}
+#island .calendar-module .digital-clock{font-size:36px}
+#island .calendar-compact .orbit-clock{width:76px;height:76px}
+#island .calendar-compact .digital-clock{font-size:30px}
+@media(max-width:480px){
+  #island .calendar-module .orbit-clock{width:clamp(80px,25vw,108px);height:clamp(80px,25vw,108px)}
+  #island .calendar-module .digital-clock{font-size:clamp(22px,6.5vw,30px)}
+  #island .calendar-compact .orbit-clock{width:54px;height:54px}
+  #island .calendar-compact .digital-clock{font-size:23px}
+}
